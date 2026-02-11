@@ -29,7 +29,7 @@ public class AuthorService {
         if (authorRepo.existsByEmail(body.getEmail())) {
             throw new BadRequestException("L'email " + body.getEmail() + " è già in uso!");
         }
-        Author newAuthor = new Author(body.getName(), body.getSurname(), body.getEmail(), body.getAge());
+        Author newAuthor = new Author(body.getName(), body.getSurname(), body.getEmail(), body.getBirthDate());
         return authorRepo.save(newAuthor);
     }
 
@@ -47,7 +47,7 @@ public class AuthorService {
             }
         }
         found.setEmail(payload.getEmail());
-        found.setAge(payload.getAge());
+        found.setBirthDate(payload.getBirthDate());
         found.setName(payload.getName());
         found.setSurname(payload.getSurname());
         found.setAvatar("https://ui-avatars.com/api/?name= " + payload.getName() + "+" + payload.getSurname());

@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDate;
+
 @Entity
 @Table(name = "author")
 @Getter
@@ -18,14 +20,14 @@ public class Author {
     private String name;
     private String surname;
     private String email;
-    private int age;
+    private LocalDate birthDate;
     private String avatar;
 
-    public Author(String name, String surname, String email, int age) {
+    public Author(String name, String surname, String email, LocalDate birthDate) {
         this.name = name;
         this.surname = surname;
         this.email = email;
-        this.age = age;
+        this.birthDate = birthDate;
         this.avatar = "https://ui-avatars.com/api/?name=" + name + "+" + surname;
     }
 }
